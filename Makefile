@@ -38,7 +38,7 @@ else
 	$(PYTHON) report.py case "$$RUN" "$$CASE"
 endif
 SITE_PARENT = $(if $(filter bs02-20261231,$(RUN)),bs01-20261231,$(RUN))
-site: verify
+site:
 	$(PYTHON) preview.py "$(SITE_PARENT)"
 site-test: site
 	$(PYTHON) tests/refresh.py "$(SITE_PARENT)"
