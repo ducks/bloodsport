@@ -2,130 +2,205 @@ const { chromium } = require(
   process.env.PLAYWRIGHT || "../../moist-research/node_modules/playwright",
 );
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
 const base = process.env.URL || "http://127.0.0.1:8765";
 const rid = process.argv[2];
-const run = "/bloodsport/runs/" + rid + "/";
-const summary = JSON.parse(
-  fs.readFileSync("dist/bloodsport/" + rid + "/summary.json"),
-);
+const first = "/runs/" + rid + "/";
+const second = "/runs/bs02-20261231/";
+const captures = ".work/";
+async function fonts(page) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("DOM.enable");
+  await cdp.send("CSS.enable");
+  const { root } = await cdp.send("DOM.getDocument");
+  for (const [selector, family] of [
+    ["h1", /Vault/i],
+    ["p", /Atkinson/i],
+    ["small", /Berkeley/i],
+  ]) {
+    const { nodeId } = await cdp.send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector,
+    });
+    const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+    assert(
+      fonts.some((f) => f.isCustomFont && family.test(f.familyName)),
+      JSON.stringify(fonts),
+    );
+  }
+  await cdp.detach();
+}
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
   });
+  const errors = [];
   try {
-    for (const width of [375, 1440]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
-      const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
-      page.on("response", (r) => {
+    const context = await browser.newContext();
+    context.on("page", (p) => {
+      p.on("pageerror", (err) => errors.push(err.message));
+      p.on("response", (r) => {
         if (r.status() >= 400) errors.push(r.url());
       });
-      for (const route of [
-        "/bloodsport/",
-        run,
-        ...(rid === "bs01-20261231" ? ["/bloodsport/runs/bs02-20261231/"] : []),
-        "/bloodsport/tools/",
-        "/bloodsport/methodology/",
-        ...Array.from(
-          { length: 12 },
-          (_, i) => run + "cases/P" + String(i + 1).padStart(2, "0") + "/",
+    });
+    const page = await context.newPage();
+    const visit = async (path) => {
+      const r = await page.goto(base + path);
+      assert.equal(r.status(), 200, path);
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.locator("h1").count(), 1);
+      assert.equal(
+        await page.locator("link[rel=canonical]").getAttribute("href"),
+        "https://bloodsport.getmoist.dev" + path,
+      );
+    };
+    const fits = async (p) =>
+      assert(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
         ),
+        p.url() + JSON.stringify(p.viewportSize()),
+      );
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      for (const width of [
+        1440, 320, 390, 768, 1024, 1280, 1536, 1920, 2048, 2560,
       ]) {
-        const response = await page.goto(base + route);
-        assert.equal(response.status(), 200);
-        await page.evaluate(() => document.fonts.ready);
+        await page.setViewportSize({ width, height: 900 });
+        await visit("/");
         assert.equal(
           await page.locator("html").getAttribute("data-theme"),
-          "dark",
+          colorScheme,
         );
+        await fonts(page);
+        await fits(page);
+        assert.equal(await page.locator(".art img:visible").count(), 1);
         assert.equal(
-          await page.evaluate(
-            () => document.documentElement.scrollWidth <= innerWidth,
-          ),
-          true,
-          route,
+          await page
+            .locator(".art img:visible")
+            .evaluate((i) => i.naturalWidth),
+          480,
         );
-        if (route === "/bloodsport/") {
-          for (const n of summary.order)
-            assert(
-              (await page.innerText("body")).includes(
-                summary.A[n].verified + " / 12 passed",
-              ),
-            );
-          const cdp = await page.context().newCDPSession(page);
-          await cdp.send("DOM.enable");
-          await cdp.send("CSS.enable");
-          const { root } = await cdp.send("DOM.getDocument");
-          for (const [selector, match] of [
-            ["h1", /vault/i],
-            ["p", /atkinson/i],
-            ["code", /berkeley/i],
-          ]) {
-            const { nodeId } = await cdp.send("DOM.querySelector", {
-              nodeId: root.nodeId,
-              selector,
-            });
-            const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", {
-              nodeId,
-            });
-            assert(
-              fonts.some((f) => f.isCustomFont && match.test(f.familyName)),
-              JSON.stringify(fonts),
-            );
-          }
-          await page.keyboard.press("Tab");
-          assert(
-            await page.evaluate(() =>
-              document.activeElement.matches("a:focus-visible"),
-            ),
-          );
-          await page.screenshot({ path: ".work/preview-" + width + ".png" });
+        assert.equal(await page.locator(".bout").count(), 2);
+        if ([1440, 390, 320].includes(width))
+          await page.screenshot({
+            path: captures + colorScheme + "-" + width + ".png",
+            fullPage: true,
+          });
+        for (const path of [
+          "/suite/",
+          "/runs/",
+          "/tools/",
+          "/methodology/",
+          first,
+          second,
+          first + "cases/P01/",
+          second + "cases/P04/",
+        ]) {
+          await visit(path);
+          await fits(page);
         }
-        await page.click("#theme");
-        assert.equal(
-          await page.locator("html").getAttribute("data-theme"),
-          "light",
-        );
-        if (route === run) {
-          await page.reload();
-          assert.equal(
-            await page.locator("html").getAttribute("data-theme"),
-            "light",
-          );
-          await page.screenshot({ path: ".work/results-" + width + ".png" });
-        }
-        await page.click("#theme");
       }
-      assert.deepEqual(errors, []);
-      await page.close();
     }
-    const page = await browser.newPage({ javaScriptEnabled: false });
+    await page.setViewportSize({ width: 720, height: 450 });
+    await visit("/");
+    await page.keyboard.press("Tab");
+    assert(
+      await page.evaluate(() =>
+        document.activeElement.matches("a:focus-visible"),
+      ),
+    );
+    await page.locator("nav a").first().hover();
+    assert.equal(
+      await page
+        .locator("nav a")
+        .first()
+        .evaluate((a) => getComputedStyle(a).color),
+      "rgb(254, 128, 25)",
+    );
+    await page.click("#theme");
+    await page.click('nav a[href="/runs/"]');
+    assert.equal(
+      await page.locator("html").getAttribute("data-theme"),
+      "light",
+    );
+    assert.equal(await page.locator("nav [aria-current]").innerText(), "Runs");
+    await page.goBack();
+    await page.reload();
+    assert.equal(
+      await page.locator("html").getAttribute("data-theme"),
+      "light",
+    );
+    await page.evaluate(
+      () => (document.documentElement.style.fontSize = "200%"),
+    );
+    await fits(page);
+    const blocked = await browser.newPage({
+      colorScheme: "dark",
+      viewport: { width: 320, height: 700 },
+    });
+    await blocked.addInitScript(() =>
+      Object.defineProperty(window, "localStorage", {
+        get() {
+          throw Error("blocked");
+        },
+      }),
+    );
+    await blocked.route("**/*.woff2", (r) => r.abort());
+    await blocked.goto(base + "/");
+    await blocked.click("#theme");
+    assert.equal(
+      await blocked.locator("html").getAttribute("data-theme"),
+      "light",
+    );
+    await fits(blocked);
     const seen = new Set(),
-      queue = ["/bloodsport/"];
+      titles = new Set(),
+      queue = ["/"];
+    const plain = await browser.newPage({
+      javaScriptEnabled: false,
+      colorScheme: "dark",
+      viewport: { width: 320, height: 700 },
+    });
     while (queue.length) {
-      const url = queue.pop();
-      if (seen.has(url)) continue;
-      seen.add(url);
-      if (url.startsWith("/bloodsport/") && url.endsWith("/")) {
-        assert.equal((await page.goto(base + url)).status(), 200);
-        assert((await page.innerText("main")).length > 100);
-        const urls = await page
-          .locator("a")
-          .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-        queue.push(...urls.filter((u) => u.startsWith("/")));
-      } else assert.equal((await page.request.get(base + url)).status(), 200);
+      const path = queue.pop();
+      if (seen.has(path)) continue;
+      seen.add(path);
+      if (!path.endsWith("/")) {
+        assert.equal(
+          (await plain.request.get(base + path)).status(),
+          200,
+          path,
+        );
+        continue;
+      }
+      assert.equal((await plain.goto(base + path)).status(), 200, path);
+      await fits(plain);
+      assert(!titles.has(await plain.title()), path);
+      titles.add(await plain.title());
+      assert(!(await plain.locator("#theme").isVisible()));
+      if (path === "/") assert(await plain.locator(".night").isVisible());
+      queue.push(
+        ...(await plain
+          .locator('a[href^="/"]')
+          .evaluateAll((as) => as.map((a) => a.getAttribute("href")))),
+      );
     }
-    assert(seen.size >= 29);
+    assert.equal(titles.size, 23);
+    assert.equal(
+      (await plain.request.get(base + "/unknown-route/")).status(),
+      404,
+    );
+    assert.deepEqual(errors, []);
     console.log(
-      "Checked",
       seen.size,
-      "internal routes and downloads, both themes, actual fonts, keyboard, no-script and mobile",
+      "routes and downloads,",
+      titles.size,
+      "documents, both themes, fonts, mobile, keyboard and no-script checks passed",
     );
   } finally {
     await browser.close();
   }
-})().catch((e) => {
-  console.error(e);
+})().catch((err) => {
+  console.error(err);
   process.exitCode = 1;
 });

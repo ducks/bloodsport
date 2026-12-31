@@ -51,7 +51,7 @@ The default run ID is reserved for the completed study. On this machine make pil
 
 The smoke function adds two. `python3 smoke.py --reserve` also probes the paint2blood build when provisioned. Native recheck recompiles a single eligible saved artifact, selects the smallest failing observation or the first public observation by default, and checks one result. INDEX is zero based. Supplied control sources are public. Competitor rechecks require the original private artifact.
 
-## Research preview
+## Bloodsport website
 
 ```sh
 make site RUN=bs01-20261231
@@ -59,9 +59,9 @@ make site-test
 make preview PORT=8765
 ```
 
-Open http://127.0.0.1:8765/bloodsport/ . The build uses Zola 0.23.6 with RESEARCH defaulting to ../moist-research, builds its actual templates into a fresh directory, then adds the standalone study under preview/bloodsport/. No other checkout is modified. This is also the local import command for a new validated RUN. Supply FONTS with the three authorized regular WOFF2 files, defaulting to ../jakegoldsborough.com/static/fonts. The app reuses the research theme script. Browser tests use the sibling Playwright installation and /usr/bin/chromium. Override PLAYWRIGHT with an absolute module path and CHROMIUM with a browser binary. The test server needs port 18765 free.
+Open http://127.0.0.1:8765/ . The site is independent of the research archive. Set FONTS to the directory containing the three licensed WOFF2 files listed in site/fonts.sha256. The local default is ../jakegoldsborough.com/static/fonts. For an alternate asset directory set ASSET_BASE=/static/. Browser tests use the sibling Playwright installation and /usr/bin/chromium. Override PLAYWRIGHT with an absolute module path and CHROMIUM with a browser binary. The test server uses port 18765. Screenshots are written under .work/.
 
-The layout references the current personal site foundation, the Soft Serve typography notes and the supplied brief. Local design sources and exact revisions are listed in docs/audit.md.
+With both snapshots absent, make site renders a prelaunch preview with public examples only. To preview another validated translation snapshot use make site RUN=your-run-id. The verification replay is tied to its original snapshot. A failed build preserves the preceding output. The production target requires both studies.
 
 Read CONTRIBUTING.md before changing a cohort or submitting a finding.
 
@@ -78,14 +78,18 @@ make site-test RUN=bs02-20261231
 make release RUN=bs02-20261231
 ```
 
-The local preview includes /bloodsport/runs/bs02-20261231/ . On a clean, provisioned pilot host use `bash scripts/build-verifier.sh` with GNU patch, then `python3 -m verification.replay_adapter` and `make pilot RUN=bs02-20261231` to repeat execution. Existing private completions are reused. Preserve the distributed snapshot separately when reproducing on a second machine. Offline verification without private logs checks identities, all normalized rows, summaries and the report. It cannot verify raw tool output independently.
+The local preview includes /runs/bs02-20261231/ . On a clean, provisioned pilot host use `bash scripts/build-verifier.sh` with GNU patch, then `python3 -m verification.replay_adapter` and `make pilot RUN=bs02-20261231` to repeat execution. Existing private completions are reused. Preserve the distributed snapshot separately when reproducing on a second machine. Offline verification without private logs checks identities, all normalized rows, summaries and the report. It cannot verify raw tool output independently.
 
 ## License and redistribution
 
 The code, original fixtures, reports and evidence are available under the MIT license in LICENSE. The included compiler patch is based on MIT-licensed ducks/rewrite-in-blood by the same copyright holder. Other projects retain their own licenses. The evidence contains measurements, revision identifiers and short diagnostic categories. It excludes third-party source trees, compiled submissions, credentials and arbitrary worker output.
 
-The site build copies the archive's theme script under site/LICENSE-moist-research.txt. Fonts and marks remain subject to their respective rights. The repository and evidence archives contain no font binaries. See docs/audit.md for publication edits and their hashes.
+The supplied artwork, fonts and marks remain subject to their respective rights. The repository and evidence archives contain no font binaries. See docs/audit.md for publication edits and their hashes.
 
 ## Deployment
 
-`make pages` assembles both studies and the SHA-256 manifest at dist/pages/bloodsport/project.json. It only needs CPython 3.14, GNU Make and the three authorized fonts in FONTS. Keep dist/pages out of Git. The manual Pages workflow checks the VAULT_ALARM_WOFF2, ATKINSON_WOFF2 and BERKELEY_MONO_WOFF2 base64 secrets against site/fonts.sha256. It deploys only the assembled project. The research archive separately pins the project manifest in data/projects.toml. Review that digest and test the combined site before dispatching the archive's Pages workflow.
+The project home is https://bloodsport.getmoist.dev/ . Edit site/config.toml to change canonical and editorial links. The editorial record remains at https://research.getmoist.dev/research/bloodsport/ .
+
+`make pages` builds the site and dist/pages/project.json using CPython 3.14, GNU Make and the licensed fonts. Keep dist/pages out of Git. The manual Pages workflow checks VAULT_ALARM_WOFF2, ATKINSON_WOFF2 and BERKELEY_MONO_WOFF2 against site/fonts.sha256 and deploys only dist/pages. Configure the custom domain in GitHub Pages with HTTPS enforced.
+
+The research archive keeps the original link map and evidence digests. Legacy HTML pages at https://research.getmoist.dev/bloodsport/ and its subpaths link and immediately redirect to the corresponding root paths here. Keep the original evidence files immutable so historical downloads remain valid.

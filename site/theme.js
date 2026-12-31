@@ -1,37 +1,35 @@
 (() => {
   const root = document.documentElement;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  const key = "moist-research-theme";
-  const colors = { dark: meta.content, light: "#faf6eb" };
-  function apply(theme) {
-    root.dataset.theme = theme;
-    meta.content = colors[theme];
-  }
+  const os = matchMedia("(prefers-color-scheme: dark)");
+  const key = "gpd:scheme";
+  let choice;
   try {
-    if (localStorage.getItem(key) === "light") apply("light");
-  } catch {
-    /* Storage may be disabled. */
-  }
-  document.addEventListener("DOMContentLoaded", () => {
-    const control = document.querySelector("#theme");
-    function label() {
-      const action =
-        root.dataset.theme === "dark"
-          ? "Switch to light mode"
-          : "Switch to dark mode";
-      control.setAttribute("aria-label", action);
-      control.title = action;
+    choice = localStorage.getItem(key);
+  } catch {}
+  function paint() {
+    const dark = ["dark", "light"].includes(choice)
+      ? choice === "dark"
+      : os.matches;
+    root.dataset.theme = dark ? "dark" : "light";
+    const button = document.getElementById("theme");
+    if (button) {
+      button.setAttribute(
+        "aria-label",
+        dark ? "Use light theme" : "Use dark theme",
+      );
+      button.hidden = false;
     }
-    label();
-    control.hidden = false;
-    control.addEventListener("click", () => {
-      apply(root.dataset.theme === "dark" ? "light" : "dark");
-      label();
+  }
+  paint();
+  os.addEventListener("change", paint);
+  document.addEventListener("DOMContentLoaded", () => {
+    paint();
+    document.getElementById("theme").onclick = () => {
+      choice = root.dataset.theme === "dark" ? "light" : "dark";
       try {
-        localStorage.setItem(key, root.dataset.theme);
-      } catch {
-        /* Keep this page usable. */
-      }
-    });
+        localStorage.setItem(key, choice);
+      } catch {}
+      paint();
+    };
   });
 })();
