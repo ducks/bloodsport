@@ -1,0 +1,231 @@
+[
+  {
+    "id": "vincentkoc/blood-anything",
+    "owner": "vincentkoc",
+    "url": "https://github.com/vincentkoc/blood-anything",
+    "commit": "8119453d9958005fea70ecec985a385c58dfc80b",
+    "release": "v0.3.0",
+    "license": "MIT",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "Python JS TS Ruby Go Rust C Bash",
+    "workflow": "Node 24+, bridge --draft \u2192 port.blood",
+    "blood": "0.0.19 example",
+    "A": "draft",
+    "B": "diff rejected 0.0.23",
+    "C": "deferred",
+    "evidence": "observed",
+    "sources": [
+      "https://github.com/vincentkoc/blood-anything/blob/8119453d9958005fea70ecec985a385c58dfc80b/README.md",
+      "https://github.com/vincentkoc/blood-anything/blob/8119453d9958005fea70ecec985a385c58dfc80b/docs/commands.md",
+      "https://github.com/vincentkoc/blood-anything/blob/8119453d9958005fea70ecec985a385c58dfc80b/package.json"
+    ]
+  },
+  {
+    "id": "haalp/paint2blood",
+    "owner": "haalp",
+    "url": "https://github.com/haalp/paint2blood",
+    "commit": "e1e32eda1a687c844a0505a4058c2c1c8de16529",
+    "release": "v0.5.2",
+    "license": "MIT",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "Python Go TS Rust",
+    "workflow": "shell + Blood, prime then draft \u2192 package or typed stubs",
+    "blood": "0.0.26",
+    "A": "60 s smoke build timeout",
+    "B": "check unqualified",
+    "C": "deferred",
+    "evidence": "observed",
+    "sources": [
+      "https://github.com/haalp/paint2blood/blob/e1e32eda1a687c844a0505a4058c2c1c8de16529/README.md"
+    ]
+  },
+  {
+    "id": "lw-xiong/blood-anything",
+    "owner": "lw-xiong",
+    "url": "https://github.com/lw-xiong/blood-anything",
+    "commit": "4ea7f1fef1162582d62a738bc9520e1399a7a3b2",
+    "release": "v0.3.1",
+    "license": "MIT",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "Python JS TS Go C C++ Rust Ruby Java Lua Perl",
+    "workflow": "Python 3.10+, transfuse then draft \u2192 blood/port.blood",
+    "blood": "0.0.28 badge",
+    "A": "draft",
+    "B": "gate unqualified",
+    "C": "deferred",
+    "evidence": "observed",
+    "sources": [
+      "https://github.com/lw-xiong/blood-anything/blob/4ea7f1fef1162582d62a738bc9520e1399a7a3b2/README.md",
+      "https://github.com/lw-xiong/blood-anything/blob/4ea7f1fef1162582d62a738bc9520e1399a7a3b2/docs/reference.md"
+    ]
+  },
+  {
+    "id": "cmdr-chara/blood-anything",
+    "owner": "cmdr-chara",
+    "url": "https://github.com/cmdr-chara/blood-anything",
+    "commit": "37ea5773f7a2acdd9cdddb3c05dad5df1b6afdc9",
+    "release": "v0.4.0",
+    "license": "unverified",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "Rust Python JS TS Go Ruby C",
+    "workflow": "Python 3.10+, Rust, ba.py translate \u2192 Blood",
+    "blood": "0.0.28",
+    "A": "reserve",
+    "B": "replay unqualified",
+    "C": "deferred",
+    "evidence": "documented",
+    "sources": [
+      "https://github.com/cmdr-chara/blood-anything/blob/37ea5773f7a2acdd9cdddb3c05dad5df1b6afdc9/README.md"
+    ]
+  },
+  {
+    "id": "QromaDigital/blood-anything",
+    "owner": "QromaDigital",
+    "url": "https://github.com/QromaDigital/blood-anything",
+    "commit": "91061f5bd798266a7f0ef8e25e7a88c96988fb97",
+    "release": "v0.1.7",
+    "license": "MIT",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "TS JS Python C Go Ruby Java Kotlin PHP C# PowerShell Swift",
+    "workflow": "Rust, bridge \u2192 stubs, agent fills bodies",
+    "blood": "0.0.20 dev",
+    "A": "assisted",
+    "B": "record and diff unqualified",
+    "C": "deferred",
+    "evidence": "documented",
+    "sources": [
+      "https://github.com/QromaDigital/blood-anything/blob/91061f5bd798266a7f0ef8e25e7a88c96988fb97/README.md"
+    ]
+  },
+  {
+    "id": "nazeeh111/blood-anything",
+    "owner": "nazeeh111",
+    "url": "https://github.com/nazeeh111/blood-anything",
+    "commit": "8a2a450babd6e7294da934447863fe242406a560",
+    "release": null,
+    "license": "MIT",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "Python JS TS Rust Go C C++ Ruby Bash",
+    "workflow": "CLI, go --accelerate \u2192 translated hot path",
+    "blood": "0.0.28",
+    "A": "reserve",
+    "B": "unqualified",
+    "C": "deferred",
+    "evidence": "documented",
+    "sources": [
+      "https://github.com/nazeeh111/blood-anything/blob/8a2a450babd6e7294da934447863fe242406a560/README.md"
+    ]
+  },
+  {
+    "id": "agnogad/blood-anything",
+    "owner": "agnogad",
+    "url": "https://github.com/agnogad/blood-anything",
+    "commit": "2705547f8fdc4aa5dbc4e030a935f868b5f28d67",
+    "release": "v0.5.0",
+    "license": "MIT",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "command including Python",
+    "workflow": "Rust CLI, bridge record build diff \u2192 JSON",
+    "blood": ">=0.0.19",
+    "A": "supplied port",
+    "B": "fixed",
+    "C": "deferred",
+    "evidence": "observed",
+    "sources": [
+      "https://github.com/agnogad/blood-anything/blob/2705547f8fdc4aa5dbc4e030a935f868b5f28d67/README.md",
+      "https://github.com/agnogad/blood-anything/blob/2705547f8fdc4aa5dbc4e030a935f868b5f28d67/src/workflow.rs"
+    ]
+  },
+  {
+    "id": "srsjony/blood-anything",
+    "owner": "srsjony",
+    "url": "https://github.com/srsjony/blood-anything",
+    "commit": "04fbaf238d4e3bbad4a657a2f60b3b16c07b4c9a",
+    "release": "v0.1.0",
+    "license": "MIT",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "Python command",
+    "workflow": "Rust + Python, scaffold compare fuzz \u2192 JSON",
+    "blood": "0.0.23 smoke",
+    "A": "supplied port",
+    "B": "fixed and discovery",
+    "C": "deferred",
+    "evidence": "observed",
+    "sources": [
+      "https://github.com/srsjony/blood-anything/blob/04fbaf238d4e3bbad4a657a2f60b3b16c07b4c9a/README.md",
+      "https://github.com/srsjony/blood-anything/blob/04fbaf238d4e3bbad4a657a2f60b3b16c07b4c9a/src/compare.rs",
+      "https://github.com/srsjony/blood-anything/blob/04fbaf238d4e3bbad4a657a2f60b3b16c07b4c9a/src/fuzz.rs"
+    ]
+  },
+  {
+    "id": "ducks/rewrite-in-blood",
+    "owner": "ducks",
+    "url": "https://github.com/ducks/rewrite-in-blood",
+    "commit": "4f1797611dd7b4d86277231b78021c162f2f9b68",
+    "release": "v20261227.1.0",
+    "license": "MIT",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "Rust Python Go",
+    "workflow": "Rust CLI, baseline import verify \u2192 saved evidence JSON, agent writes port",
+    "blood": "0.0.23 #1b505c10",
+    "A": "assisted",
+    "B": "import blocked on #304e45c1",
+    "C": "deferred",
+    "evidence": "observed",
+    "sources": [
+      "https://github.com/ducks/rewrite-in-blood/blob/4f1797611dd7b4d86277231b78021c162f2f9b68/README.md",
+      "https://github.com/ducks/rewrite-in-blood/blob/4f1797611dd7b4d86277231b78021c162f2f9b68/docs/protocol.md",
+      "https://github.com/ducks/rewrite-in-blood/blob/4f1797611dd7b4d86277231b78021c162f2f9b68/src/evidence.rs",
+      "https://github.com/ducks/rewrite-in-blood/blob/4f1797611dd7b4d86277231b78021c162f2f9b68/upstream/blood.lock.toml"
+    ]
+  },
+  {
+    "id": "awesome-blood/awesome-blood",
+    "owner": "awesome-blood",
+    "url": "https://github.com/awesome-blood/awesome-blood",
+    "commit": "f211a0e3c669361237699a2dadae2d82235fe3e3",
+    "release": null,
+    "license": "CC0-1.0",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "catalog",
+    "workflow": "discovery list",
+    "blood": "n/a",
+    "A": "catalog",
+    "B": "catalog",
+    "C": "deferred",
+    "evidence": "documented",
+    "sources": [
+      "https://github.com/awesome-blood/awesome-blood/blob/f211a0e3c669361237699a2dadae2d82235fe3e3/README.md"
+    ]
+  },
+  {
+    "id": "hashgraph-online/awesome-blood",
+    "owner": "hashgraph-online",
+    "url": "https://github.com/hashgraph-online/awesome-blood",
+    "commit": "c0251fe9cf11751621f4065aa049ad83e77e81a7",
+    "release": null,
+    "license": "Apache-2.0",
+    "fork": false,
+    "checked": "2026-12-31",
+    "languages": "catalog",
+    "workflow": "discovery list",
+    "blood": "n/a",
+    "A": "catalog",
+    "B": "catalog",
+    "C": "deferred",
+    "evidence": "documented",
+    "sources": [
+      "https://github.com/hashgraph-online/awesome-blood/blob/c0251fe9cf11751621f4065aa049ad83e77e81a7/README.md"
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+diff --git a/src/catalog.rs b/src/catalog.rs
+index 8134b84..5003024 100644
+--- a/src/catalog.rs
++++ b/src/catalog.rs
+@@ -28,2 +28,10 @@ pub fn pin() -> Result<Pin> {
+ }
++/// Capture policy is separate from the hashed workspace assets. Keep the
++/// observed label in evidence, including when the raw release is used.
++pub fn capture_compiler(version: &str) -> Result<bool> {
++    let packaged = pin()?.compiler;
++    let releases: BTreeMap<String, String> = toml::from_str(include_str!("compiler-images.toml"))?;
++    Ok(version == packaged || releases.get(&packaged).is_some_and(|raw| raw == version))
++}
++
+ pub fn upstream(dir: Option<&Path>) -> Result<()> {
+diff --git a/src/evidence.rs b/src/evidence.rs
+index 804332b..2e98e3f 100644
+--- a/src/evidence.rs
++++ b/src/evidence.rs
+@@ -149,4 +149,5 @@ pub fn evaluate(w: &Path, run: &str, origin: &str) -> Result<Value> {
+     ensure!(
+-        string(&tools, "blood")? == pin()?.compiler,
+-        "blocked: incompatible Blood identity"
++        capture_compiler(string(&tools, "blood")?)?,
++        "blocked: incompatible Blood identity {}",
++        string(&tools, "blood")?
+     );
+diff --git a/src/examples.rs b/src/examples.rs
+index d52d37e..558533e 100644
+--- a/src/examples.rs
++++ b/src/examples.rs
+@@ -123,3 +123,3 @@ pub fn run(name: &str, w: &Path) -> Result<Value> {
+     ensure!(
+-        compiler == pin()?.compiler,
++        capture_compiler(&compiler)?,
+         "blocked: incompatible Blood {compiler}"
+diff --git a/src/main.rs b/src/main.rs
+index 38f81e1..6763bd1 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -338,3 +338,3 @@ fn doctor() -> Result<Value> {
+     }
+-    v["blood_match"] = json!(v["blood"] == pin()?.compiler);
++    v["blood_match"] = json!(capture_compiler(string(&v, "blood")?)?);
+     Ok(v)
+diff --git a/src/compiler-images.toml b/src/compiler-images.toml
+new file mode 100644
+index 0000000..633ce25
+--- /dev/null
++++ b/src/compiler-images.toml
+@@ -0,0 +1,5 @@
++# The raw x86_64 Linux image from the archive pinned by nix/blood.nix
++# (SHA-256 22bc7b4896607dfc0d69dab91db54416b94367b81646e77d12054f682866ec9a).
++# autoPatchelfHook changes the image hash. Key by the complete packaged
++# identity so that a future compiler pin cannot inherit this pairing.
++"blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)" = "blood 0.0.23 (#304e45c1, store vintage #ce5d0f30)"

@@ -1,0 +1,1 @@
+Use the matching Bloodsport checkout. Run `make test` then `make verify RUN=bs01-20261231`. With private logs run `make replay RUN=bs01-20261231`. For a saved case run `make case RUN=bs01-20261231 CASE=A-P01-vincentkoc`. See README.md for isolated provisioning. The released cases are replay material.

@@ -1,0 +1,14 @@
+[
+["Inclusive upper time limit. Equality is on time.",[[1,3],[5,2],[-3,1]],[true,false,true]],
+["Clamp to [low, high], low ≤ high. Negative and equal bounds count.",[[1,2,5],[6,2,4],[3,0,5]],[2,4,3]],
+["Floor quotient, width 1…8. Round negative fractions down.",[[4,2],[7,3],[0,4]],[2,2,0]],
+["Nonnegative residue, length 1…8. Negative indices wrap.",[[4,2],[7,3],[0,4]],[0,1,0]],
+["Sum all even values including negatives. Empty sum is zero.",[[[]],[[1,2,4]],[[0,3]]],[0,6,0]],
+["First maximum position, zero based. Empty returns -1. Ties keep the first.",[[[]],[[2,3]],[[5,1]]],[-1,1,0]],
+["Longest contiguous equal block including the final block. Empty returns zero.",[[[]],[[1,1,2]],[[2,3,1]]],[0,2,1]],
+["Count strict adjacent increases. Empty and singleton give zero.",[[[]],[[1,2]],[[3,2,1]]],[0,1,0]],
+["Keep each value once in first encounter order, including separated repeats.",[[[]],[[1,1,2]],[[2,3,1]]],[[],[1,2],[2,3,1]]],
+["Circular left shift. Negative means right. Empty stays empty.",[[[],2],[[1,2,3],1],[[2,4],0]],[[],[2,3,1],[2,4]]],
+["ASCII parentheses only, length 0…8. No negative prefix and zero final depth. Empty is balanced.",[[""],["()"],["(()"]],[true,true,false]],
+["0…8 printable ASCII characters. One or more digits 0–9 then lowercase s or m. Leading zeros allowed. Return seconds, or -1 for whitespace, signs and all other invalid text.",[["4s"],["2m"],["x"]],[4,120,-1]]
+]

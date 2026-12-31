@@ -1,0 +1,9 @@
+.work/
+runs/
+!/dist/
+dist/*
+!dist/bloodsport/
+preview/
+__pycache__/
+.ruff_cache/
+*.woff2

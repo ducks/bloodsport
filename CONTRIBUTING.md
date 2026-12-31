@@ -1,0 +1,11 @@
+# Reproducing and extending Bloodsport
+
+Start with make test. Use the same cutoff for every new candidate. Confirm its license, canonical owner, release tag, peeled commit, source permalinks and any shared engine. Read scripts and manifests before provisioning. Keep every tool in its own read-only mount. Verification may run the supplied trusted controls inside its worker. Never feed a generated submission to a tool with the oracle mounted.
+
+For a translation adapter follow adapters/commands.json and adapters/__init__.py. The vincentkoc bridge is the small example. Supply only one function, the public argument lists and declared domain. Return the single documented output file on stdout and all diagnostics on stderr. Use literal commands and validated local names. Record the selected symbol, version probe, package layout, whether the pipeline records its own examples, and whether its exit status represents a decline. Add provisioning and runtime selection to the worker and pilot in a new cohort. Keep judge.py unchanged. Never add a translation rule to an adapter.
+
+For a verifier use the fixed public inputs, exact function bytes and no repair. Agnogad demonstrates adding stdin glue, and srsjony demonstrates JSONL. Reject changed bytes. Smoke on the separate plus function and both outcomes before selecting the cohort. Include a collision test, malformed-output tests, command pins and a review of isolation.
+
+To add a compiler, branch from the preserved sources or use a separate checkout, update the explicit compiler identity, environment and invocation checks, recompile the controls without the old cache and rerun all entrants under a new ID. Use a new protocol if budgets, denominators, generation or eligibility change. Preserve old evidence and make corrections explicit. Released seeds are for replays only.
+
+To dispute a result, include the run ID, row ID, exact input, observed and expected values, revision, compiler build, checksums and the command you ran. Include only redistributable evidence. State whether you replayed saved observations, rebuilt a port or independently generated it. If a harness issue is confirmed, retain the original run, describe the issue and rerun the affected cohort in full. Keep publication separate.

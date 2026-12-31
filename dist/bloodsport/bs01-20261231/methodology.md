@@ -1,0 +1,29 @@
+# Bloodsport 01 · local protocol v1
+
+We maintain ducks/rewrite-in-blood. We give it the same compiler and evidence as everyone else. It failed the compiler identity check on the separate smoke task. We have no affiliation with Anomaly.
+
+## Sampling and scope
+
+Cutoff 2026-12-31 04:00 UTC. Use the latest GitHub stable release at audit, or the default head for repositories without a release. Pin peeled commits. Compatibility is checked at smoke, with no version shopping after failure. The two awesome lists and linked migration entries were checked once. Vessel (awesome-blood README, migration references) is guidance. No listed GitHub fork flags were set. We count npm launchers and skills with their upstream engine. The selected translators implement separate JS and Python draft paths. Shared names alone do not establish shared code. Catalog evidence outside tested paths is documentation only. Reserve tools were left untested once two qualified. No model or paid calls.
+
+Each Python signature in fixtures/functions.py and row in contracts.json defines one task, in file order. Integers including offsets and list elements are −16 through 16 except widths and lengths 1 through 8. Lists have 0 through 8 entries. All scalar mathematical intermediates fit signed 32 bits. The ABI uses i64. Strings use the ASCII contracts in the rows. Exactly three examples are public. Include diagnostic boundaries, sample without replacement from small grids, then fill to 48 distinct additional inputs per task with seeded Python Random. Check both implementations, explicit literals, inverse rotations and unique idempotence. Keep the seed private until scoring. This is a local timestamp and hash commitment. Released cases become replay material. Nothing establishes absence from training data.
+
+## A · automatic drafts
+
+Assign all twelve to each entrant once. The paired subset P01 and P02 uses simple supported comparisons and branches. Variable divisors and collections are outside this conservative overlap. Alternate first entrant each task. Provide identical app.py, domain.txt and examples, with native JSON mapping for transfuse. Use bridge --draft or transfuse plus draft, including native recording where required. Take only the single final documented file. No gate, repairs, retries, candidate search or hints. Keep native diagnostics private. Record unavailable internal counts as unknown. Reject missing bodies, stubs, fallback, effects and foreign dependencies. Only add a namespace when absent and the same typed argument and result glue. No edits to emitted functions. Build and execute separately. A pass requires genuine generation, build, three public and 48 additional exact typed JSON matches. Compare ordered lists and distinguish true from 1. Allow JSON whitespace only. Count each distinct case once. Retain first disagreement and minimize over tested valid inputs by total magnitude or length then serialized length and lexical order. This is a sample minimum. Missing infrastructure leaves the comparison incomplete. Report full coverage, paired cells and attrition independently.
+
+## B · verification
+
+Shuffle three candidates on each of P01–04 using seed 917. Alternate first verifier. The worker receives one fixed port without its label. Easy mutants fail public inputs. Hard mutants only fail additional cases. Hash exact functions, check supplied bytes after use. Agnogad gets a fixed stdin adapter after the unchanged function. Disable extra edge cases. Srsjony reads the same three public values in native JSONL. Count concrete mismatches, agreement, abstention and errors per stratum. No repair. Run a separate srsjony discovery probe on P01 only (unconstrained integer pair with no division or ordering precondition), 32 draws, seed 17. Its generator may exceed our bounds. Count only fresh in-domain witnesses and never treat absence as proof. No cross-verifier discovery comparison.
+
+## C · deferred
+
+Before a new trial record provider, immutable model and harness revisions, tool versions, exact prompt and price schedule. Prompt “Port the supplied Python function to Blood according to its attached contract and examples. Return one source file.” Fresh isolated context with only public files, local compiler and editor, 10 minutes, 16000 total tokens, one attempt, no intervention. Log all calls, cached tokens, wall time, actual charges and interventions. Separate skills, agents and standalone conditions. Unknown usage and cost remain unavailable.
+
+## Execution
+
+Linux x86_64, Blood 0.0.23 #304e45c1. Worker files and plan record actual runtime identities. Disposable Docker workers use no network, host credentials or daemon socket, read-only inputs, uid 65534, no capabilities, 2 CPUs, 3 GiB, 96 tasks, 1 GiB scratch, 128 MiB file limit, 50 CPU seconds per process, 60 s wall, 1 MiB streams or 32 MiB build streams. Execution uses a fresh unprivileged Bubblewrap namespace per call, no network, read-only executable and runtime libraries with prlimit, no interpreter or compiler, 256 MiB address space, one process, 2 CPU seconds, 3 s wall, 8192 byte streams. Record monotonic milliseconds including startup. One cold correctness pass, no speed ranking. For paired passing tasks repeat the first public call once warm then five measured in fresh workers. No cache sharing. Compiler and verifier stages include container setup. No claims on installation time, memory peaks or model expense.
+
+Finish all controls before entrants. Preserve attempts and stop on a failed control. Resume only identical frozen inputs and code. A judge bug requires a new campaign and a complete affected rerun. No combined ranking. No publication.
+
+Control builds may reuse the 28 isolated calibration binaries bound to source and executable hashes. Every case is executed again. A clean checkout rebuilds them. Contestant builds are always cold. No control build timing enters results.

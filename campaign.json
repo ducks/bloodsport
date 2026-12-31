@@ -1,0 +1,1 @@
+{"protocol":1,"A":["vincentkoc","lw-xiong"],"overlap":["P01","P02"],"B":["agnogad","srsjony"],"fixed":["P01","P02","P03","P04"],"shuffle":917,"discovery":["P01"],"C":"deferred","attempts":1,"timing":[1,5],"public":3,"additional":48,"seconds":[60,60,3],"domain":"integers -16..16, lists length 0..8, exceptions per fixture"}

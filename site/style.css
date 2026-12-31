@@ -1,0 +1,246 @@
+@font-face {
+  font-family: Vault;
+  src: url(vault-alarm-regular.woff2);
+}
+@font-face {
+  font-family: Atkinson;
+  src: url(atkinson-hyperlegible-regular.woff2);
+}
+@font-face {
+  font-family: Berkeley;
+  src: url(berkeley-mono-regular.woff2);
+}
+:root {
+  color-scheme: dark;
+  --paper: #282828;
+  --ink: #ebdbb2;
+  --accent: #fe8019;
+  --line: #a89984;
+  --pass: #b8bb26;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffedd1;
+  --ink: #282828;
+  --accent: #a73608;
+  --line: #685843;
+  --pass: #536200;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  width: min(90%, 1020px);
+  font: 1.22rem/1.45 Atkinson;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+header,
+nav,
+footer,
+.inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  border-bottom: 1px solid var(--line);
+  padding: 1.4rem 0;
+}
+footer {
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+  margin: 4rem 0;
+  font-size: 1rem;
+}
+header a,
+button,
+h1,
+h2,
+h3 {
+  font: 400 1.6rem/1 Vault;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+header a {
+  color: inherit;
+}
+a:hover,
+a[aria-current],
+button:hover,
+:focus-visible {
+  color: var(--accent);
+}
+main a:hover,
+footer a:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+h1 {
+  font-size: clamp(3.1rem, 8vw, 6.8rem);
+  margin: 0.28em 0;
+  max-width: 16ch;
+  line-height: 0.94;
+}
+h2 {
+  font-size: clamp(2.15rem, 5vw, 3.4rem);
+  margin: 1em 0 0.35em;
+}
+p {
+  max-width: 66ch;
+}
+.meta,
+code,
+pre,
+th,
+.number {
+  font: 400 0.91rem/1.55 Berkeley;
+}
+.meta {
+  margin: 3.1rem 0 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lede {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  max-width: 53ch;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 1em 0;
+  border-block: 1px solid var(--line);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 0.65em 0.5em 0.65em 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+td:first-child {
+  width: 37%;
+}
+tr:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.pass {
+  color: var(--pass);
+}
+.bar {
+  display: flex;
+  gap: 4px;
+  margin: 0.5rem 0;
+}
+.bar i {
+  height: 12px;
+  flex: 1;
+  border: 1px solid var(--line);
+}
+.bar .yes {
+  background: var(--pass);
+  border-color: var(--pass);
+}
+article {
+  border-top: 1px solid var(--line);
+  padding-bottom: 1rem;
+}
+@media (max-width: 720px) {
+  header a,
+  button {
+    font-size: 1.3rem;
+  }
+  nav {
+    gap: 0.8rem;
+  }
+  body {
+    font-size: 1.12rem;
+  }
+  table,
+  tbody,
+  td,
+  tr {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(100%);
+    overflow: hidden;
+  }
+  tr {
+    border-bottom: 1px solid var(--line);
+    padding: 0.55rem 0;
+  }
+  td,
+  td:first-child {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    border: 0;
+    padding: 0.22rem 0;
+    gap: 0.4rem;
+  }
+  td:before {
+    content: attr(data-label);
+    font: 0.79rem/1.7 Berkeley;
+  }
+}
+@media (max-width: 560px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.7rem;
+  }
+  nav {
+    display: contents;
+  }
+  header > a {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  nav button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  header {
+    grid-template-columns: repeat(4, auto);
+  }
+  header > a {
+    grid-column: 1/4;
+  }
+  nav button {
+    grid-column: 4;
+  }
+  nav a {
+    font-size: clamp(0.94rem, 4.4vw, 1.2rem);
+  }
+  .meta {
+    font-size: 0.76rem;
+    margin-top: 2rem;
+  }
+}

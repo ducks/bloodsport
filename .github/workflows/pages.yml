@@ -1,0 +1,48 @@
+name: Publish Bloodsport pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bloodsport-pages
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: make test replay && make replay RUN=bs02-20261231
+      - name: Restore licensed fonts and assemble the reviewed project
+        env:
+          VAULT: ${{ secrets.VAULT_ALARM_WOFF2 }}
+          ATKINSON: ${{ secrets.ATKINSON_WOFF2 }}
+          BERKELEY: ${{ secrets.BERKELEY_MONO_WOFF2 }}
+        run: |
+          mkdir -p .work/fonts
+          echo "$VAULT" | base64 -d > .work/fonts/vault-alarm-regular.woff2
+          echo "$ATKINSON" | base64 -d > .work/fonts/atkinson-hyperlegible-regular.woff2
+          echo "$BERKELEY" | base64 -d > .work/fonts/berkeley-mono-regular.woff2
+          (cd .work/fonts && sha256sum -c ../../site/fonts.sha256)
+      - run: FONTS=.work/fonts make pages
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: dist/pages/bloodsport
+  deploy:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the project
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

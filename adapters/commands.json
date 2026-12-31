@@ -1,0 +1,7 @@
+{
+"vincentkoc":"node /tool/bin/blood-anything.mjs bridge app.py FUNCTION out --cases cases.json --draft --json >&2; cat out/port.blood",
+"lw-xiong":"python3 /tool/blood_anything.py transfuse . --inputs extra.json >&2; python3 /tool/blood_anything.py draft . --json >&2; cat blood/port.blood",
+"haalp":"/tool/paint2blood prime . out >&2; /tool/paint2blood draft out >&2; ls out/src >&2; cat out/src/app.blood",
+"srsjony":"/tool init trial --lang python --file app.py --fn FUNCTION --sig 'SIGNATURE' >&2; cd trial; cp /input/app.py .; /tool scaffold >&2; cp /input/candidate blood/src/port.blood; cp /input/rows cases.jsonl; /tool --json compare",
+"ducks":"/tool init --source /tmp/source --from python --output /tmp/trial >&2; cd trial; cp -r /input/artifacts /input/captures /input/fixtures .; /tool assess . --review artifacts/review.json >&2; /tool baseline . --run fixed >&2; cp /input/candidate blood/port.blood; /tool import . --run fixed >&2; /tool verify . --json"
+}

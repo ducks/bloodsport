@@ -1,0 +1,14 @@
+[
+["t <= limit","<=","<","t > limit"],
+["if x < low { low } else if x > high { high } else { x }","x < low","x < low && x >= 0","x"],
+["if x < 0 && x % width != 0 { x / width - 1 } else { x / width }","- 1","- 0","x"],
+["((x % length) + length) % length","+ length","+ 0","x"],
+["let n: i64 = 0; for x in xs { if x % 2 == 0 { n += x } }; n","x % 2","x > 0 && x % 2"],
+["let b: i64 = -1; for i in 0..xs.len() { if b < 0 || xs[i] > xs[b.to_u64()] { b = i.to_i64() } }; b"," > "," >= "],
+["let n: i64 = 0; let best: i64 = 0; for i in 0..xs.len() { if i > 0 && xs[i] == xs[i-1] { n += 1 } else { n = 1 }; if n > best { best = n } }; best","n > best","n > best && i + 1 < xs.len()"],
+["let n: i64 = 0; for i in 0..xs.len() { if i > 0 && xs[i] > xs[i-1] { n += 1 } }; n","] > xs","] >= xs"],
+["let out: Vec<i64> = []; for x in xs { if !out.contains(x) { out.push(x) } }; out","!out.contains(x)","out.len() == 0 || out[out.len()-1] != x"],
+["let out: Vec<i64> = []; let n = xs.len().to_i64(); if n == 0 { return out }; let k = (offset % n + n) % n; for i in 0..xs.len() { out.push(xs[(i + k.to_u64()) % xs.len()]) }; out","(offset % n + n) % n","if offset < 0 { 0 } else { offset % n }"],
+["let n: i64 = 0; for i in 0..s.len() { if s.byte(i) == '(' { n += 1 } else { n -= 1 }; if n < 0 { return false } }; n == 0","n < 0","n < -8"],
+["if s.len() < 2 { return -1 }; let n: i64 = 0; for i in 0..(s.len()-1) { let c = s.byte(i); if c < '0' || c > '9' { return -1 }; n = n * 10 + c.to_i64() - 48 }; let u = s.byte(s.len()-1); if u == 's' { n } else if u == 'm' { n * 60 } else { -1 }","u == 'm'","u == 'm' || u == 'M'"]
+]
