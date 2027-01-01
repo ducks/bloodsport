@@ -86,18 +86,18 @@ set +e
 }
 
 
-def probe(owner, kind, seed, trace=False):
+def probe(owner, kind, seed, trace=False, *, task=Q, bodies=BODIES, make_port=port):
     script, path = SCRIPTS[owner]
-    body = BODIES[kind]
-    public = Q["inputs"][:3]
-    files = {"app.py": Q["source"]}
+    body = bodies[kind]
+    public = task["inputs"][:3]
+    files = {"app.py": task["source"]}
     if owner == "vincentkoc":
         files["examples.json"] = dump(public)
         files["candidate"] = (
             "pub fn port(t: i64, limit: i64) -> bool {\n    " + body + "\n}\n"
         )
     elif owner == "cmdr-chara":
-        files["candidate"] = port(kind) + MAIN.replace("ARGS", "a[0], a[1]").replace(
+        files["candidate"] = make_port(kind) + MAIN.replace("ARGS", "a[0], a[1]").replace(
             "    let y =", "    if a.len() != 2 { return 2 }\n    let y ="
         )
         files["package.blood"] = (
@@ -127,13 +127,13 @@ def probe(owner, kind, seed, trace=False):
             + ")\n}\n"
         )
     elif owner == "srsjony":
-        files["candidate"] = port(kind)
+        files["candidate"] = make_port(kind)
         files["rows"] = "".join(
-            dump({"fn": Q["name"], "args": a, "ok": y}) + "\n"
-            for a, y in zip(public, Q["expected"][:3], strict=True)
+            dump({"fn": task["name"], "args": a, "ok": y}) + "\n"
+            for a, y in zip(public, task["expected"][:3], strict=True)
         )
     elif owner == "agnogad":
-        files["candidate"] = port(kind) + MAIN.replace("ARGS", "a[0], a[1]").replace(
+        files["candidate"] = make_port(kind) + MAIN.replace("ARGS", "a[0], a[1]").replace(
             "    let y =", "    if a.len() != 2 { return 2 }\n    let y ="
         )
         files["cases"] = "".join(
@@ -178,6 +178,8 @@ print(json.dumps(app.within_deadline(*a)),end="")
         + path
         + ' || exit 119\nexit "$status"'
     )
+    script = script.replace("within_deadline", task["name"])
+    files = {k: v.replace("within_deadline", task["name"]) for k, v in files.items()}
     with contextlib.chdir(ROOT if owner in ("haalp", "cmdr-chara") else "."):
         return capture(worker(script, files, owner, timeout=120))
 
