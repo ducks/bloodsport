@@ -5,7 +5,7 @@ from itertools import product
 
 from pilot import capture, save
 from report import check
-from studies.band import BODIES, OUT, SOURCE, mismatch, port
+from studies import band
 from verification.replay_adapter import MAIN
 from worker import worker
 
@@ -28,18 +28,18 @@ print(json.dumps(failed))
 """
 
 
-def run():
-    OUT.mkdir(exist_ok=True)
-    for kind in BODIES:
+def run(study=band):
+    study.OUT.mkdir(exist_ok=True)
+    for kind in study.BODIES:
         raw = capture(worker(SCRIPT, {
             "package.blood": 'Package { name: "bout", version: "0.1.0", entry: "bloodport.main" }',
-            "port": port(kind) + MAIN.replace("ARGS", "a[0], a[1]"),
-            "oracle.py": SOURCE + ORACLE,
+            "port": study.port(kind) + MAIN.replace("ARGS", "a[0], a[1]"),
+            "oracle.py": band.SOURCE + ORACLE,
         }, timeout=120))
-        save(OUT / f"grid_{kind}.json", raw)
+        save(study.OUT / f"grid_{kind}.json", raw)
         check(raw["exit"] == 0, raw["stderr"][-500:])
         failures = json.loads(raw["stdout"])
-        expected = [list(a) for a in product(range(-16, 17), repeat=2) if mismatch(kind, a)]
+        expected = [list(a) for a in product(range(-16, 17), repeat=2) if study.mismatch(kind, a)]
         check(failures == expected, "grid mismatch")
         print(kind, len(failures), flush=True)
 

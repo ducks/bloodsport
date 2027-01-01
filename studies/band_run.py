@@ -10,7 +10,7 @@ from suite import dump
 from worker import worker
 
 
-def ducks(kind, seed):
+def ducks(kind, seed, make_port=port):
     check(sha(NEW) == "8e6d74de8a3e514f9f48d4a36824ea311866e2c0a1dbe377005377fc23b65fe7", "binary")
     contract = dict(parameters=[dict(name=k, min=-16, max=16) for k in ("t", "limit")])
     files = {
@@ -18,7 +18,7 @@ def ducks(kind, seed):
         "discovery.json": dump(contract),
         "reference": "#!/usr/bin/python3\n" + SOURCE + "import json,sys\nprint(json.dumps(within_band(*json.load(sys.stdin))),end='')",
         "record.py": SOURCE + RECORD.replace("test(*pair)", "within_band(*pair)"),
-        "port": port(kind) + MAIN.replace("ARGS", "a[0], a[1]"),
+        "port": make_port(kind) + MAIN.replace("ARGS", "a[0], a[1]"),
     }
     cmd = RUN.replace("SEED", str(seed)).replace("LIMIT", str(BUDGET))
     return capture(worker(cmd, files, "new", timeout=120))

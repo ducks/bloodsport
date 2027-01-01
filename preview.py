@@ -191,6 +191,7 @@ def render(d, out):
         second = f'<a class="bout" href="{trial}"><span><em>02 /</em> Verification replay</span><span class="meta">{len(fixed)} verifiers including Rewrite in Blood　{ARROW}</span></a>'
         second += f'<a class="bout" href="/runs/deadline/"><span><em>03 /</em> Missed deadlines</span><span class="meta">Nine tools　{ARROW}</span></a>'
         second += f'<a class="bout" href="/runs/discovery/"><span><em>04 /</em> Native discovery</span><span class="meta">Rewrite in Blood · Two releases　{ARROW}</span></a>'
+        second += f'<a class="bout" href="/runs/band/"><span><em>05 /</em> Six ways to fail</span><span class="meta">Nine tools · Ten seeds　{ARROW}</span></a>'
     home = Template((SITE / "home.html").read_text()).substitute(
         **common, count=len(qs), first=run if has_run else "/suite/", second=second
     )
@@ -310,7 +311,9 @@ def render(d, out):
         index += '<article><h2><a href="/runs/deadline/">03 / Who finds the missed deadline?</a></h2><p>All nine tools · Exploratory. How much does the choice of inputs matter?</p></article>'
         index += '<article><h2><a href="/runs/discovery/">04 / Native discovery</a></h2><p>Can Rewrite in Blood find a counterexample without supplied inputs?</p></article>'
         deadline_page(page)
+        index += '<article><h2><a href="/runs/band/">05 / Six ways to fail</a></h2><p>All nine generators ran against the same six faulty ports and one correct control. Ten seeds per candidate.</p></article>'
         discovery_page(page)
+        band_page(page)
     page("/runs/", "Runs", index)
     if repeat:
         verification_pages(page, d, qs, repeat, trial, evidence, fixed, data, out)
@@ -439,6 +442,41 @@ def verification_pages(page, d, qs, repeat, trial, evidence, fixed, data, out):
         evidence,
     )
     shutil.copytree(DEST, out / evidence.strip("/"))
+
+
+def band_page(page):
+    from studies.band_results import TOOLS, within
+    from studies.expand_results import validate
+
+    rows = read("studies/expanded.json")
+    validate(rows)
+    repo = CONFIG["repository"] + "/tree/main/studies/"
+    names = {"ducks": "ducks/rewrite-in-blood", "haalp": "haalp/paint2blood"}
+    hits = [r for r in rows if r["witness"] is not None and within(r["witness"])]
+    outside = [r for r in rows if r["witness"] is not None and not within(r["witness"])]
+
+    def scores(title, columns):
+        cells = []
+        for owner in sorted(TOOLS, key=str.lower):
+            cells.append([e(names.get(owner, owner))] + [
+                str(sum(r["owner"] == owner and r["kind"] == kind for r in hits)) + "/10"
+                for kind in columns
+            ])
+        return table(title, ["Tool", *columns.values()], cells)
+
+    body = """<p class="lede">A valid quantity runs from zero through the limit, inclusive. Can nine tools spot six different ways a port can reject a valid order?</p>
+    <p>Each cell counts the seeds that exposed a fault with a reported input in the range −16 through 16 for both arguments. All 90 correct controls passed. We maintain Rewrite in Blood and used its released v20270101.0.0 generator.</p>
+    <h2>Boundary and single-pair faults</h2>
+    <p>The lower fault rejects zero. The upper fault rejects equality. The single-pair fault rejects only (4, 11). Four is between zero and eleven, so the correct answer is <code>true</code>. A tool earns credit for catching the faulty answer <code>false</code>.</p>"""
+    body += scores("Original faults", {"lower": "Lower", "upper": "Upper", "inside": "Single pair"})
+    body += """<h2>Three more faults</h2>
+    <p>One port rejects a quantity of one. Another rejects every valid quantity when the limit is eight. The third rejects quantities from three through the limit whenever the limit is at most seven.</p>"""
+    body += scores("Additional faults", {"unit": "One", "capacity": "Limit of 8", "window": "Range"})
+    body += f"""<h2>What the counts cover</h2>
+    <p>The 630 trials include the original 108 and 522 additional trials. The tools chose their own inputs. We requested 128 probes per seed. Some tools generated extra examples, stopped early or tried malformed inputs. The counts describe these runs without adjusting for those differences.</p>
+    <p>In {len(outside)} trials the recorded witness was outside the shared range. Those trials are excluded from the detection counts. The tools may have found other witnesses.</p>"""
+    body += "<p>" + link(repo + "expanded.md", "Method and reproduction") + " · " + link(repo + "expanded.json", "All trials") + " · " + link(repo + "band.md", "Original three-seed run") + "</p>"
+    page("/runs/band/", "Six ways to fail", body)
 
 
 def discovery_page(page):
