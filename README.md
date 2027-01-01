@@ -97,3 +97,7 @@ The research archive keeps the original link map and evidence digests. Legacy HT
 ## Studies 03 and 04 · exploratory discovery
 
 All nine tools were exercised in follow-up experiments. See studies/README.md for scalar and replay checks, studies/deadline.md for native input generation and studies/versions.md for the two Rewrite in Blood releases. The last study includes every generated pair and compares the old and new replay commands against live discovery. These experiments leave the original scored snapshots unchanged.
+
+## Study 05 · all nine native generators
+
+See studies/band.md for the original three-seed experiment and studies/expanded.md for the ten-seed extension, including the full reproduction procedure. The 630 trials cover six faults and one correct control for each tool.

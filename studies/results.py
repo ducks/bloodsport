@@ -143,12 +143,21 @@ def native(owner, kind, seed, raw, *, task=Q, fault=mismatch):
             check(
                 owner == "agnogad"
                 and data["seed"] == seed
-                and data["matched"] == data["checked"] == 128
-                and data["passed"]
-                and not data["failures"],
+                and data["matched"] + data["failed"] == data["checked"] == 128
+                and data["failed"] == len(data["failures"])
+                and data["passed"] is (data["failed"] == 0),
                 "inspect stdin fuzz result",
             )
-            detected = False
+            detected = not data["passed"]
+            for failure in data["failures"]:
+                check(
+                    failure["category"] == "content"
+                    and failure["original_exit_code"] == failure["port_exit_code"] == 0
+                    and failure["original_output"] == "true"
+                    and failure["port_output"] == "false",
+                    "invalid stdin disagreement",
+                )
+                witnesses.append(json.loads(failure["input"]))
     check(
         raw["exit"] == int(detected) and detected == bool(witnesses),
         "verdict disagrees with witnesses",
