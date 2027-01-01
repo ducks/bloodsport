@@ -80,13 +80,15 @@ async function fonts(page) {
             .evaluate((i) => i.naturalWidth),
           480,
         );
-        assert.equal(await page.locator(".bout").count(), 2);
+        assert.equal(await page.locator(".bout").count(), 4);
         if ([1440, 390, 320].includes(width))
           await page.screenshot({
             path: captures + colorScheme + "-" + width + ".png",
             fullPage: true,
           });
         for (const path of [
+          "/runs/deadline/",
+          "/runs/discovery/",
           "/suite/",
           "/runs/",
           "/tools/",
@@ -185,7 +187,7 @@ async function fonts(page) {
           .evaluateAll((as) => as.map((a) => a.getAttribute("href")))),
       );
     }
-    assert.equal(titles.size, 23);
+    assert.equal(titles.size, 25);
     assert.equal(
       (await plain.request.get(base + "/unknown-route/")).status(),
       404,

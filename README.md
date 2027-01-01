@@ -93,3 +93,7 @@ The project home is https://bloodsport.getmoist.dev/ . Edit site/config.toml to 
 `make pages` builds the site and dist/pages/project.json using CPython 3.14, GNU Make and the licensed fonts. Keep dist/pages out of Git. The manual Pages workflow checks VAULT_ALARM_WOFF2, ATKINSON_WOFF2 and BERKELEY_MONO_WOFF2 against site/fonts.sha256 and deploys only dist/pages. Configure the custom domain in GitHub Pages with HTTPS enforced.
 
 The research archive keeps the original link map and evidence digests. Legacy HTML pages at https://research.getmoist.dev/bloodsport/ and its subpaths link and immediately redirect to the corresponding root paths here. Keep the original evidence files immutable so historical downloads remain valid.
+
+## Studies 03 and 04 · exploratory discovery
+
+All nine tools were exercised in follow-up experiments. See studies/README.md for scalar and replay checks, studies/deadline.md for native input generation and studies/versions.md for the two Rewrite in Blood releases. The last study includes every generated pair and compares the old and new replay commands against live discovery. These experiments leave the original scored snapshots unchanged.
