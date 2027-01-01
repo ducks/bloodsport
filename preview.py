@@ -305,6 +305,8 @@ def render(d, out):
             name = next(r["tool"] for r in repeat if r["owner"] == owner)
             index += f"<p><code>{e(name)}</code> · {record['easy'].get('rejected', 0)} / 4 easy and {record['hard'].get('rejected', 0)} / 4 hard mistakes detected</p>"
         index += "</article>"
+        index += '<article><h2><a href="/runs/deadline/">03 / Who finds the missed deadline?</a></h2><p>All nine tools · Exploratory. How much does the choice of inputs matter?</p></article>'
+        deadline_page(page)
     page("/runs/", "Runs", index)
     if repeat:
         verification_pages(page, d, qs, repeat, trial, evidence, fixed, data, out)
@@ -433,6 +435,30 @@ def verification_pages(page, d, qs, repeat, trial, evidence, fixed, data, out):
         evidence,
     )
     shutil.copytree(DEST, out / evidence.strip("/"))
+
+
+def deadline_page(page):
+    rows = read("studies/deadline.json")["rows"]
+    repo = CONFIG["repository"] + "/tree/main/studies"
+    body = """<p class="lede">A delivery counts as on time when it arrives exactly at the deadline. What if the port rejects every tie, or only ties at zero or seven?</p>
+    <h2>Native generation</h2><p>Each cell counts how many of three seeds exposed the fault. Every tool that generated inputs accepted the correct port. Compiler versions, domains and actual comparison counts varied. One strict witness from vincentkoc fell outside the pilot range.</p>"""
+    def counts(owner):
+        return [str(sum(r["owner"] == owner and r["kind"] == kind
+                        and r["witness"] is not None for r in rows)) + "/3"
+                for kind in ("strict", "zero", "seven")]
+
+    heads = ["Tool", "Any tie", "Zero", "Seven"]
+    native = [[e(owner), *counts(owner)] for owner in sorted({r["owner"] for r in rows})
+              if not owner.startswith("ducks/")]
+    native.append(["ducks/rewrite-in-blood v20261231.0.0", "Replay only", "N/A", "N/A"])
+    body += table("Independent discovery", heads, native)
+    body += """<h2>Rewrite in Blood with supplied inputs</h2>
+    <p>We maintain this tool. Bloodsport generated the inputs. The released verifier found all 35 disagreements in 4,356 comparisons with no false positives. With 128 distinct nonpublic inputs per seed, emphasizing ties and their neighbors exposed more of these particular faults.</p>"""
+    body += table("Replay", ["Sampler", *heads[1:]], [
+        ["Uniform", *counts("ducks/uniform")],
+        ["Ties and neighbors", *counts("ducks/neighbors")]])
+    body += "<p>" + link(repo + "/deadline.md", "Methods and limitations") + " · " + link(repo + "/deadline.json", "Trial data") + " · " + link(repo, "Six scalar tasks and verifier checks") + "</p>"
+    page("/runs/deadline/", "Who finds the missed deadline?", body)
 
 
 def primary_pages(page, d, qs, rows, rid, s, run, data, date, status, out, plan):
