@@ -33,7 +33,7 @@ OWNERS = (
 )
 
 
-def native(owner, kind, seed, raw):
+def native(owner, kind, seed, raw, *, task=Q, fault=mismatch):
     text = raw["stdout"]
     witnesses = []
     if owner == "haalp":
@@ -43,7 +43,7 @@ def native(owner, kind, seed, raw):
             witnesses = [
                 list(map(int, a))
                 for a in re.findall(
-                    r'within_deadline\((-?\d+), (-?\d+)\): original {"ok":true}, Blood {"ok":false}',
+                    re.escape(task['name']) + r'\((-?\d+), (-?\d+)\): original {"ok":true}, Blood {"ok":false}',
                     text,
                 )
             ]
@@ -65,7 +65,7 @@ def native(owner, kind, seed, raw):
             )
             detected = not data["passed"]
             matches = re.findall(
-                r'case (\d+)" \{\s+assert app_within_deadline\((-?\d+), (-?\d+)\)',
+                r'case (\d+)" \{\s+assert app_' + re.escape(task['name']) + r'\((-?\d+), (-?\d+)\)',
                 raw["stderr"],
             )
             inputs = {int(i): [int(x), int(y)] for i, x, y in matches}
@@ -74,7 +74,7 @@ def native(owner, kind, seed, raw):
                 "missing gate rows",
             )
             for msg in data["tests"]["failures"]:
-                if m := re.match(r"blood_port.app:within_deadline case (\d+) ", msg):
+                if m := re.match(r"blood_port\.app:" + re.escape(task["name"]) + r" case (\d+) ", msg):
                     witnesses.append(inputs[int(m[1])])
         elif owner == "nazeeh111":
             detected = data["status"] == "mismatch"
@@ -157,8 +157,8 @@ def native(owner, kind, seed, raw):
         check(
             len(a) == 2
             and all(type(x) == int for x in a)
-            and mismatch(kind, a)
-            and a not in Q["inputs"][:3],
+            and fault(kind, a)
+            and a not in task["inputs"][:3],
             "invalid witness",
         )
     valid = [a for a in witnesses if tuple(a) in GRID]

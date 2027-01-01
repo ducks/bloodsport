@@ -10,6 +10,9 @@ from suite import dump
 
 PROBE = ROOT / "qroma/probe"
 if __name__ == "__main__":
+    if "band" in sys.argv:
+        from studies.band import BODIES, OUT, TASK as Q, SEEDS
+        PROBE = ROOT / "qroma/band"
     if sys.argv[1] == "prepare":
         PROBE.mkdir(exist_ok=True)
         (PROBE / "app.py").write_text(Q["source"])
@@ -18,7 +21,7 @@ if __name__ == "__main__":
         )
         for k, body in BODIES.items():
             (PROBE / (k + ".blood")).write_text(
-                "namespace app_port\npub fn within_deadline(t: i64, limit: i64) -> bool fails { Fail } { "
+                "namespace app_port\npub fn " + Q["name"] + "(t: i64, limit: i64) -> bool fails { Fail } { "
                 + body
                 + " }\n"
             )
@@ -29,19 +32,19 @@ cp /probe/app.py .
 /tool bridge . app.py >&2
 p=blood/app-blood
 /tool record "$p" --count 0 --inputs /probe/calls >&2
-for kind in good strict zero seven; do
+for kind in KINDS; do
   cp /probe/$kind.blood "$p/src/port.blood"
   /tool build "$p" >&2
-  for seed in 17 42 912; do
+  for seed in SEEDS; do
     code=0
     /tool fuzz "$p" --json --seed "$seed" --cases 128 > /tmp/result || code=$?
     cmp app.py /probe/app.py && cmp "$p/src/port.blood" /probe/$kind.blood || exit 119
     echo "$kind $seed $code $(cat /tmp/result | tr '\\n' ' ')"
   done
 done
-""")
+""".replace("KINDS", " ".join(BODIES)).replace("SEEDS", " ".join(map(str, SEEDS))))
     else:
-        for line in (ROOT / "qroma.out").read_text().splitlines():
+        for line in ((OUT if "band" in sys.argv else ROOT) / "qroma.out").read_text().splitlines():
             kind, seed, code, stdout = line.split(" ", 3)
             check(kind in BODIES and int(seed) in SEEDS, "unknown trial")
             check(json.loads(stdout)["seed"] == int(seed), "seed mismatch")

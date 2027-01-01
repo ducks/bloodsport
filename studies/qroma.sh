@@ -16,7 +16,10 @@ mimalloc = { version = "0.1", features = ["local_dynamic_tls"] }
 libloading = "0.9"
 [workspace]
 TOML
-if [ "${1:-}" = discovery ]; then
+if [ "${1:-}" = band ]; then
+  python3 -m studies.qsearch prepare band
+  task=( -v "$d/band:/probe:ro" -e DISCOVERY=true )
+elif [ "${1:-}" = discovery ]; then
   python3 -m studies.qsearch prepare
   task=( -v "$d/probe:/probe:ro" -e DISCOVERY=true )
 else
