@@ -189,6 +189,8 @@ def render(d, out):
         evidence = trial + "evidence/"
         fixed = read(DEST / "summary.json")["fixed"]
         second = f'<a class="bout" href="{trial}"><span><em>02 /</em> Verification replay</span><span class="meta">{len(fixed)} verifiers including Rewrite in Blood　{ARROW}</span></a>'
+        second += f'<a class="bout" href="/runs/deadline/"><span><em>03 /</em> Missed deadlines</span><span class="meta">Nine tools　{ARROW}</span></a>'
+        second += f'<a class="bout" href="/runs/discovery/"><span><em>04 /</em> Native discovery</span><span class="meta">Rewrite in Blood · Two releases　{ARROW}</span></a>'
     home = Template((SITE / "home.html").read_text()).substitute(
         **common, count=len(qs), first=run if has_run else "/suite/", second=second
     )
@@ -306,7 +308,9 @@ def render(d, out):
             index += f"<p><code>{e(name)}</code> · {record['easy'].get('rejected', 0)} / 4 easy and {record['hard'].get('rejected', 0)} / 4 hard mistakes detected</p>"
         index += "</article>"
         index += '<article><h2><a href="/runs/deadline/">03 / Who finds the missed deadline?</a></h2><p>All nine tools · Exploratory. How much does the choice of inputs matter?</p></article>'
+        index += '<article><h2><a href="/runs/discovery/">04 / Native discovery</a></h2><p>Can Rewrite in Blood find a counterexample without supplied inputs?</p></article>'
         deadline_page(page)
+        discovery_page(page)
     page("/runs/", "Runs", index)
     if repeat:
         verification_pages(page, d, qs, repeat, trial, evidence, fixed, data, out)
@@ -435,6 +439,45 @@ def verification_pages(page, d, qs, repeat, trial, evidence, fixed, data, out):
         evidence,
     )
     shutil.copytree(DEST, out / evidence.strip("/"))
+
+
+def discovery_page(page):
+    repo = CONFIG["repository"] + "/tree/main/studies"
+    rows = read("studies/versions.json")
+    known = read("studies/revisit.json")
+
+    def hits(records):
+        return sum(bool(r["failures"]) for r in records)
+
+    lines = []
+    for name, label in [
+        ("stock", "Stock limit"),
+        ("opposite", "Opposite signs"),
+        ("radius", "Circle boundary"),
+        ("booking", "Booking exception"),
+    ]:
+        group = [r for r in rows if r["task"] == name and r["faulty"]]
+        example = next((str(r["reduced"]) for r in group if r["reduced"]), "None")
+        lines.append([label, f"{hits(group)}/3", example])
+
+    body = f"""<p class="lede">Rewrite in Blood found a disagreement in {hits(rows)} of 12 trials with faulty ports. It accepted all 12 correct controls.</p>
+    <p>We maintain Rewrite in Blood. We froze the generator before writing these four tasks. For each task we ran a correct and a faulty Blood port against Python. Each seed generated 128 distinct integer pairs from the same declared ranges for both ports.</p>
+    <h2>Two releases, same observations</h2>"""
+    body += table("Release comparison", ["Release", "Native discovery", "Replay detections"], [
+        ["v20261231.0.0", "Unavailable", f"{hits(rows)}/12"],
+        ["v20270101.0.0", f"{hits(rows)}/12", f"{hits(rows)}/12"],
+    ])
+    body += """<p>Both releases replayed captures on the same inputs chosen by the new release. Both agreed on every pair. The new capability is choosing inputs and running trusted adapters. No independent discovery score exists for the older release.</p>
+    <h2>Four fresh tasks</h2>"""
+    body += table("Faults discovered", ["Fault", "Seeds detecting", "Example after reduction"], lines)
+    body += """<p>The stock and circle faults reject boundary values. The signs fault mishandles zero. The booking fault changes just one pair, [13, 21], out of 961. A passing sample can miss a real bug.</p>
+    <h2>Revisiting the deadline</h2>"""
+    body += f"<p>On the earlier, known faults, native discovery detected {hits(known)} of nine faulty trials. We kept this result separate from the fresh tasks.</p>"
+    body += table("Known faults", ["Fault", "Seeds detecting"], [
+        [label, str(hits([r for r in known if r["task"] == name])) + "/3"]
+        for name, label in [("strict", "Any tie"), ("zero", "Zero"), ("seven", "Seven")]])
+    body += "<p>" + link(repo + "/versions.md", "Method and reproduction") + " · " + link(repo + "/versions.json", "Fresh trials") + " · " + link(repo + "/revisit.json", "Deadline trials") + "</p>"
+    page("/runs/discovery/", "Native discovery", body)
 
 
 def deadline_page(page):

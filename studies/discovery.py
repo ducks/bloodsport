@@ -42,14 +42,14 @@ def mismatch(kind, a):
     )
 
 
-def replay(batch, source, observed, unit):
+def replay(batch, source, observed, unit, task=Q, driver=None, root=ROOT):
     # Combine captures in batches of at most 128, the release's schema limit.
     files = {}
     cases = []
     for i, (pair, left, right) in enumerate(zip(batch, source, observed, strict=True)):
         row = captures(
             dict(
-                Q,
+                task,
                 inputs=[pair],
                 expected=[json.loads(left)],
                 observed=[json.loads(right)],
@@ -65,13 +65,13 @@ def replay(batch, source, observed, unit):
                 files[key] = value
     contracts = json.loads(files["artifacts/contracts.json"])
     files["artifacts/contracts.json"] = dump(dict(contracts, cases=cases))
-    files.update({"candidate": unit, "app.py": Q["source"], "run.py": DRIVER})
+    files.update({"candidate": unit, "app.py": task["source"], "run.py": driver or DRIVER})
     for path, field in [
         ("artifacts/review.json", {"files": ["app.py", "run.py"]}),
         ("captures/fixed/tools.json", {"source": ["python3", "run.py"]}),
     ]:
         files[path] = dump(dict(json.loads(files[path]), **field))
-    with contextlib.chdir(ROOT):
+    with contextlib.chdir(root):
         return capture(worker(COMMAND, files, "ducks"))
 
 
